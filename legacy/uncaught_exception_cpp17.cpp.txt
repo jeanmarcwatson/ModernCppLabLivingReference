@@ -1,0 +1,8 @@
+// std::uncaught_exception deprecated C++17 and removed C++20.
+#include <exception>
+#include <cassert>
+int main() {
+    bool old_state=std::uncaught_exception();
+    int count=std::uncaught_exceptions();
+    assert(old_state==(count>0));
+}

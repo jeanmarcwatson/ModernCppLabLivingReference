@@ -1,0 +1,37 @@
+MODERN C++ LEARNING LAB — EXPANDED EDITION
+Validation date: 2026-12-17
+Environment: Debian GCC 14.2.0, CMake 3.31.6, Linux x86-64.
+Portable Debug configuration, CMAKE_CXX_FLAGS_DEBUG=-g1 -O0; CMake PCH enabled.
+All 218 registered entries were enumerated and run in each standard mode.
+
+Mode     Passed  Skipped  Failed   Build  CTest
+C++11        47      171       0   PASS   1/1
+C++14        62      156       0   PASS   1/1
+C++17        92      126       0   PASS   1/1
+C++20       139       79       0   PASS   1/1
+C++23       169       49       0   PASS   1/1
+C++26       176       42       0   PASS   1/1
+
+C++26 mode is GCC's experimental -std=c++26/c++2c support, not full compliance.
+C++29 entries were skipped in these modes. A PASS is not recorded for a skip.
+The original 72 examples were retained, with outer standard-mode guards and
+formatting changes. All 146 new entries are registered in the same runner.
+
+Other checks:
+- Nine historical standalone sources compiled and executed successfully with GCC
+  at their respective historical standards. Deprecation warnings are expected.
+- Eight intentionally invalid sources produced nonzero compiler status with
+  -pedantic-errors -fsyntax-only, as expected. None is built by default.
+- Native project and filter files parsed as XML; all referenced files exist.
+- All 218 lab source files and runner entries match the native project, filters,
+  and FeatureIndex. All six solution configuration mappings were checked.
+- No MSVC toolchain is installed in this Linux environment. The expanded native
+  VS2026 solution and the module project have not been built with MSVC here.
+  The user's original lab previously built under Visual Studio 2026, but that
+  does not establish that the expanded lab builds on every MSVC version.
+- Unsupported branches (including many C++26 and all C++29 examples) were not
+  type-checked or executed; experimental syntax/library API may change or need
+  compiler-specific updates. Feature guards prevent unsupported code from
+  building in the normal tested configurations, not all possible vendor bugs.
+- The CMake PCH is optional; the full matrix above used it. Native MSBuild does
+  not require PCH. This is a learning lab, not an ISO conformance test suite.

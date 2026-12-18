@@ -1,0 +1,11 @@
+// Historical C++98 feature, deprecated in C++11, removed in C++17.
+// Compile separately in a C++14-capable toolchain. Do not copy this pattern into new code.
+// The apparent copy transfers ownership, which is exactly why auto_ptr was dangerous.
+#include <memory>
+#include <cassert>
+int main() {
+    std::auto_ptr<int> a(new int(42));
+    std::auto_ptr<int> b = a; // surprising ownership transfer, not ordinary copy
+    assert(a.get() == nullptr && *b == 42);
+    // Modern replacement: unique_ptr<int> b = std::move(a); copy is rejected.
+}

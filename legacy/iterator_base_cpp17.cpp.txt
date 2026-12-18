@@ -1,0 +1,14 @@
+// std::iterator was deprecated in C++17 (not removed in C++20).
+// Prefer explicitly declaring associated types; inheritance hid dependent names.
+#include <iterator>
+#include <cstddef>
+struct OldIterator : std::iterator<std::forward_iterator_tag,int> {};
+struct AssociatedTypes {
+    using iterator_category=std::forward_iterator_tag;
+    using value_type=int;
+    using difference_type=std::ptrdiff_t;
+    using pointer=int*;
+    using reference=int&;
+};
+// These are type-trait illustrations, NOT complete conforming iterators.
+int main() { return 0; }

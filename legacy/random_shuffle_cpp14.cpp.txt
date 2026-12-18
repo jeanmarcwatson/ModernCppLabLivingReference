@@ -1,0 +1,14 @@
+// Deprecated C++14, removed C++17. Historical standalone demo.
+#include <algorithm>
+#include <vector>
+#include <random>
+#include <cassert>
+int main() {
+    std::vector<int> old_style{1,2,3,4};
+    std::random_shuffle(old_style.begin(), old_style.end());
+    // Replacement: explicit random engine, independent of global rand state.
+    std::vector<int> modern{1,2,3,4};
+    std::mt19937 engine(42);
+    std::shuffle(modern.begin(), modern.end(), engine);
+    assert(std::is_permutation(old_style.begin(), old_style.end(), modern.begin()));
+}

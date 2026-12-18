@@ -1,0 +1,15 @@
+// std::aligned_storage and aligned_union are deprecated in C++23.
+// Prefer alignas(T) std::byte buffer[sizeof(T)] and explicit lifetime management.
+#include <type_traits>
+#include <new>
+#include <memory>
+#include <cstddef>
+#include <cassert>
+int main() {
+    std::aligned_storage_t<sizeof(int),alignof(int)> old_buffer;
+    int* old=::new (&old_buffer) int(7);
+    alignas(int) std::byte modern_buffer[sizeof(int)];
+    int* modern=std::construct_at(reinterpret_cast<int*>(modern_buffer),7);
+    assert(*old==*modern);
+    std::destroy_at(old); std::destroy_at(modern);
+}

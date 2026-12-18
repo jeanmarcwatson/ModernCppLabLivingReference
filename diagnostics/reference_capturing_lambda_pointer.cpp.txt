@@ -1,0 +1,2 @@
+// Intentionally ill-formed. Copy to a scratch project, not the default build.
+int main(){int n=3; int(*p)()=[n](){return n;};} // captures prevent pointer conversion

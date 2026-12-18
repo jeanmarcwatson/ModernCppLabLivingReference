@@ -1,0 +1,4 @@
+// C++20: compare the constraint diagnostic with a SFINAE failure in older code.
+#include <concepts>
+int double_int(std::integral auto n){return n+n;}
+int main(){return double_int(2.5);}

@@ -1,0 +1,3 @@
+// C++20: consteval requires the immediate invocation to be a constant expression.
+consteval int square(int n){return n*n;}
+int main(int argc,char**){return square(argc);}

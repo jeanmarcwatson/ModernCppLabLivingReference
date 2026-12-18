@@ -1,0 +1,3 @@
+// Intentionally ill-formed. Copy to a scratch project, not the default build.
+struct B{}; struct D:private B{};
+int main(){D d; B* p=&d;} // inaccessible conversion

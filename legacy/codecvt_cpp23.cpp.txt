@@ -1,0 +1,12 @@
+// C++11 conversion facets and wstring_convert were deprecated in C++17,
+// with <codecvt> and the conversion wrappers removed in C++26.
+// Educational ASCII round-trip only; real Unicode requires a validated encoding API.
+#include <locale>
+#include <codecvt>
+#include <string>
+#include <cassert>
+int main() {
+    std::wstring_convert<std::codecvt_utf8_utf16<char16_t>,char16_t> converter;
+    auto utf16=converter.from_bytes("hello");
+    assert(converter.to_bytes(utf16)=="hello");
+}

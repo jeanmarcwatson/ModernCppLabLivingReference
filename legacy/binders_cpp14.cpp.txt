@@ -1,0 +1,12 @@
+// Deprecated C++11, removed C++17. Observe how old binders relied on typedefs.
+#include <functional>
+#include <algorithm>
+#include <vector>
+#include <cassert>
+int main() {
+    std::vector<int> values{1,2,3,4};
+    auto old_count = std::count_if(values.begin(),values.end(),
+                                  std::bind2nd(std::greater<int>(),2));
+    auto modern_count = std::count_if(values.begin(),values.end(),[](int n){return n>2;});
+    assert(old_count == modern_count);
+}

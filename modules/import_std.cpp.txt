@@ -1,0 +1,8 @@
+// C++23 standard library named module. Optional exercise: in a NEW VS console
+// project set /std:c++23 or /std:c++latest, turn on Build ISO C++23 Standard
+// Library Modules (if present in your project properties), then compile this
+// as the only .cpp file. Toolset must provide and build std.ixx.
+// Compared with many #includes, import std exposes the standard library names
+// through a compiled module; macros are not imported.
+import std;
+int main(){std::vector values{1,2,3};std::println("{}",values.size());}

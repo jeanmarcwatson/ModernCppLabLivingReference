@@ -1,0 +1,2 @@
+// C++11: list initialization rejects narrowing; use an explicit conversion only if intended.
+int main(){ int invalid{3.5}; return invalid; }

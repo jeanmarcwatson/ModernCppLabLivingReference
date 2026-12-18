@@ -1,0 +1,13 @@
+// Nonempty dynamic exception specifications: deprecated C++11, removed C++17.
+// Do not deliberately violate this old contract: violation may terminate the process.
+#include <stdexcept>
+int old_api(bool fail) throw(std::runtime_error) {
+    if(fail) throw std::runtime_error("failure");
+    return 42;
+}
+// Modern APIs either allow exceptions normally or promise noexcept when justified.
+int modern_api(bool fail) {
+    if(fail) throw std::runtime_error("failure");
+    return 42;
+}
+int main() { return old_api(false) == modern_api(false) ? 0 : 1; }

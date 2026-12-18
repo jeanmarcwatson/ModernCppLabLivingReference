@@ -1,0 +1,4 @@
+// C++11: override detects that missing const changes the function signature.
+struct Base { virtual void f() const {} };
+struct Derived:Base {void f() override {}};
+int main(){}

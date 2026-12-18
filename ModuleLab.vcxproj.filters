@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<ItemGroup>
+<Filter Include="Modules"><UniqueIdentifier>{c8b6ee96-7896-5254-bcfb-fd86e4be775d}</UniqueIdentifier></Filter>
+</ItemGroup>
+<ItemGroup>
+<ClCompile Include="modules\telemetry.ixx"><Filter>Modules</Filter></ClCompile>
+<ClCompile Include="modules\module_main.cpp"><Filter>Modules</Filter></ClCompile>
+</ItemGroup>
+</Project>

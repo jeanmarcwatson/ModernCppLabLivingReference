@@ -1,0 +1,4 @@
+// Intentionally ill-formed. Copy to a scratch project, not the default build.
+#include <concepts>
+template<std::integral T> T f(T n){return n;}
+int main(){return f(1.5);} // C++20 constraint failure

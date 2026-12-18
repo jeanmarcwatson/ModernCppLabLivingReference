@@ -1,0 +1,43 @@
+MODERN C++ LEARNING LAB — LIVING REFERENCE EDITION
+Validation date: 2026-12-17
+Environment: GCC 14.2.0, CMake 3.31.6, Linux x86-64.
+361 registered labs: 218 unchanged chronological sources and 143 new topic labs.
+
+Mode     Passed  Skipped  Failed   Validation method
+C++11       155      206       0   supplemental incremental/unity smoke test
+C++14       172      189       0   supplemental incremental/unity smoke test
+C++17       216      145       0   supplemental incremental/unity smoke test
+C++20       276       85       0   supplemental incremental/unity smoke test
+C++23       310       51       0   full separate-translation-unit CMake build
+C++26       317       44       0   supplemental incremental/unity smoke test
+
+C++23: full native Linux CMake Debug build with common lab.hpp precompiled
+header, -g1 -O0 -Wall -Wextra -Wpedantic; final revision linked and executed.
+All 361 examples enumerated, 310 passed, 51 skipped, 0 failed.
+OOP selector: 47 labs, 45 passed, 2 skipped (std::indirect and std::polymorphic).
+C++11/14/17/20/26: compiled the 143 new sources together in a fresh unity TU,
+compiled the revised main separately, and linked the 218 already compiled
+chronological objects from the previous verified edition in the same standard
+mode. The original source files and shared lab.hpp were verified byte-identical.
+All 361 entries were run in each mode. These incremental tests are not new
+full independent per-file builds in every mode; shared includes in a unity TU
+can mask missing includes. The full C++23 build uses separate translation units.
+GCC's C++26 mode is experimental and not full compliance. C++29 draft entries
+and unavailable features remain skipped; a SKIP is not a successful runtime test.
+
+Additional verification:
+- All 9 new intentionally ill-formed diagnostic samples were rejected by
+  GCC -std=c++23 -pedantic-errors -fsyntax-only. Kept out of normal build.
+- Both Visual Studio XML files parse; 362 unique compile entries (361 labs
+  plus main.cpp), every entry exists, no missing/unlisted lab source.
+- Runner IDs and symbols are unique. FeatureIndex and AlphabeticalIndex each
+  contain 361 distinct valid source links. Search and topic selection tested.
+- The 143 new lab files were formatted using clangd's clang-format engine.
+- The original module project and draft/legacy sources were retained unchanged.
+- No MSVC toolchain is installed in this environment. Native VS2026 and the
+  separate ModuleLab have not been independently built here. Unsupported
+  branches, including the C++26 indirect/polymorphic labs and some draft labs,
+  were not type-checked or executed; feature guards avoid unavailable syntax.
+- Prior original validation is preserved in Validation_Expanded218.txt.
+
+A living reference, not a normative or exhaustive ISO conformance suite.

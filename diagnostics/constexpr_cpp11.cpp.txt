@@ -1,0 +1,4 @@
+// C++11 rejects loop bodies in constexpr functions; compile as C++14 to see the evolution.
+constexpr int sum(int n){int total=0; for(int i=1;i<=n;++i)total+=i; return total;}
+static_assert(sum(3)==6,"sum");
+int main(){}

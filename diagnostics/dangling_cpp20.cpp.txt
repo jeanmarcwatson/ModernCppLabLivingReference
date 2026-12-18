@@ -1,0 +1,4 @@
+// C++20: ranges::find on a temporary owning vector returns ranges::dangling.
+#include <algorithm>
+#include <vector>
+int main(){auto result=std::ranges::find(std::vector<int>{1,2,3},2); return *result;}

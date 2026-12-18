@@ -1,0 +1,620 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug C++20|x64">
+      <Configuration>Debug C++20</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug C++14|x64">
+      <Configuration>Debug C++14</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug C++17|x64">
+      <Configuration>Debug C++17</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug C++23|x64">
+      <Configuration>Debug C++23</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{1B266CA0-6316-4C13-91BF-13C0C51A0FF7}</ProjectGuid>
+    <RootNamespace>ModernCppLab</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug C++20|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug C++14|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug C++17|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug C++23|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug C++20|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug C++14|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug C++17|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug C++23|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(ProjectName)\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <!-- Retain relative source directories beneath IntDir; avoid duplicate .obj outputs. -->
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <Optimization>Disabled</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/Zc:__cplusplus /Zc:preprocessor /utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpplatest</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <!-- Retain relative source directories beneath IntDir; avoid duplicate .obj outputs. -->
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <Optimization>MaxSpeed</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/Zc:__cplusplus /Zc:preprocessor /utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug C++20|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <!-- Retain relative source directories beneath IntDir; avoid duplicate .obj outputs. -->
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <Optimization>Disabled</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/Zc:__cplusplus /Zc:preprocessor /utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug C++14|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <!-- Retain relative source directories beneath IntDir; avoid duplicate .obj outputs. -->
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <Optimization>Disabled</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/Zc:__cplusplus /Zc:preprocessor /utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug C++17|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <!-- Retain relative source directories beneath IntDir; avoid duplicate .obj outputs. -->
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <Optimization>Disabled</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/Zc:__cplusplus /Zc:preprocessor /utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug C++23|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)src;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <!-- Retain relative source directories beneath IntDir; avoid duplicate .obj outputs. -->
+      <ObjectFileName>$(IntDir)%(RelativeDir)</ObjectFileName>
+      <Optimization>Disabled</Optimization>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <AdditionalOptions>/Zc:__cplusplus /Zc:preprocessor /utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\main.cpp" />
+    <ClCompile Include="examples\cpp26\simd.cpp" />
+    <ClCompile Include="examples\cpp11\fundamental_types.cpp" />
+    <ClCompile Include="examples\cpp11\control_flow.cpp" />
+    <ClCompile Include="examples\cpp11\references_pointers.cpp" />
+    <ClCompile Include="examples\cpp11\auto_decltype.cpp" />
+    <ClCompile Include="examples\cpp11\list_initialization.cpp" />
+    <ClCompile Include="examples\cpp11\scoped_enums.cpp" />
+    <ClCompile Include="examples\cpp11\class_basics.cpp" />
+    <ClCompile Include="examples\cpp11\inheritance.cpp" />
+    <ClCompile Include="examples\cpp11\constructors.cpp" />
+    <ClCompile Include="examples\cpp11\move_semantics.cpp" />
+    <ClCompile Include="examples\cpp11\rule_of_zero.cpp" />
+    <ClCompile Include="examples\cpp11\perfect_forwarding.cpp" />
+    <ClCompile Include="examples\cpp11\noexcept.cpp" />
+    <ClCompile Include="examples\cpp11\lambdas.cpp" />
+    <ClCompile Include="examples\cpp11\variadic_templates.cpp" />
+    <ClCompile Include="examples\cpp11\templates_aliases.cpp" />
+    <ClCompile Include="examples\cpp11\sfinae.cpp" />
+    <ClCompile Include="examples\cpp11\constexpr_basics.cpp" />
+    <ClCompile Include="examples\cpp11\strings_literals.cpp" />
+    <ClCompile Include="examples\cpp11\array_forward_list.cpp" />
+    <ClCompile Include="examples\cpp11\sequence_containers.cpp" />
+    <ClCompile Include="examples\cpp11\ordered_unordered.cpp" />
+    <ClCompile Include="examples\cpp11\unique_shared_weak.cpp" />
+    <ClCompile Include="examples\cpp11\custom_deleters.cpp" />
+    <ClCompile Include="examples\cpp11\tuple_pair.cpp" />
+    <ClCompile Include="examples\cpp11\function_bind.cpp" />
+    <ClCompile Include="examples\cpp11\algorithms.cpp" />
+    <ClCompile Include="examples\cpp11\iterator_adaptors.cpp" />
+    <ClCompile Include="examples\cpp11\chrono_ratio.cpp" />
+    <ClCompile Include="examples\cpp11\random.cpp" />
+    <ClCompile Include="examples\cpp11\regex.cpp" />
+    <ClCompile Include="examples\cpp11\threads_mutex.cpp" />
+    <ClCompile Include="examples\cpp11\condition_variable.cpp" />
+    <ClCompile Include="examples\cpp11\atomics.cpp" />
+    <ClCompile Include="examples\cpp11\futures.cpp" />
+    <ClCompile Include="examples\cpp11\thread_local.cpp" />
+    <ClCompile Include="examples\cpp11\exception_ptr.cpp" />
+    <ClCompile Include="examples\cpp11\type_traits.cpp" />
+    <ClCompile Include="examples\cpp11\string_streams.cpp" />
+    <ClCompile Include="examples\cpp11\numerics.cpp" />
+    <ClCompile Include="examples\cpp11\bitset_hash.cpp" />
+    <ClCompile Include="examples\cpp11\alignment.cpp" />
+    <ClCompile Include="examples\cpp11\attributes.cpp" />
+    <ClCompile Include="examples\cpp11\preprocessor.cpp" />
+    <ClCompile Include="examples\cpp11\casts.cpp" />
+    <ClCompile Include="examples\cpp11\allocator.cpp" />
+    <ClCompile Include="examples\cpp11\union_aggregate.cpp" />
+    <ClCompile Include="examples\cpp14\generic_lambdas.cpp" />
+    <ClCompile Include="examples\cpp14\init_capture.cpp" />
+    <ClCompile Include="examples\cpp14\return_deduction.cpp" />
+    <ClCompile Include="examples\cpp14\constexpr_loops.cpp" />
+    <ClCompile Include="examples\cpp14\variable_templates.cpp" />
+    <ClCompile Include="examples\cpp14\make_unique.cpp" />
+    <ClCompile Include="examples\cpp14\integer_sequence.cpp" />
+    <ClCompile Include="examples\cpp14\literals.cpp" />
+    <ClCompile Include="examples\cpp14\heterogeneous_lookup.cpp" />
+    <ClCompile Include="examples\cpp14\shared_mutex.cpp" />
+    <ClCompile Include="examples\cpp14\exchange.cpp" />
+    <ClCompile Include="examples\cpp14\algorithm_improvements.cpp" />
+    <ClCompile Include="examples\cpp14\get_by_type.cpp" />
+    <ClCompile Include="examples\cpp14\aggregate_defaults.cpp" />
+    <ClCompile Include="examples\cpp14\deprecated_attribute.cpp" />
+    <ClCompile Include="examples\cpp17\structured_bindings.cpp" />
+    <ClCompile Include="examples\cpp17\if_constexpr.cpp" />
+    <ClCompile Include="examples\cpp17\fold_expressions.cpp" />
+    <ClCompile Include="examples\cpp17\ctad.cpp" />
+    <ClCompile Include="examples\cpp17\init_statements.cpp" />
+    <ClCompile Include="examples\cpp17\copy_elision.cpp" />
+    <ClCompile Include="examples\cpp17\inline_variables.cpp" />
+    <ClCompile Include="examples\cpp17\constexpr_lambdas.cpp" />
+    <ClCompile Include="examples\cpp17\attributes.cpp" />
+    <ClCompile Include="examples\cpp17\optional.cpp" />
+    <ClCompile Include="examples\cpp17\variant.cpp" />
+    <ClCompile Include="examples\cpp17\any.cpp" />
+    <ClCompile Include="examples\cpp17\string_view.cpp" />
+    <ClCompile Include="examples\cpp17\filesystem.cpp" />
+    <ClCompile Include="examples\cpp17\charconv.cpp" />
+    <ClCompile Include="examples\cpp17\byte.cpp" />
+    <ClCompile Include="examples\cpp17\invoke_apply.cpp" />
+    <ClCompile Include="examples\cpp17\map_insertions.cpp" />
+    <ClCompile Include="examples\cpp17\pmr.cpp" />
+    <ClCompile Include="examples\cpp17\scoped_lock.cpp" />
+    <ClCompile Include="examples\cpp17\numeric_algorithms.cpp" />
+    <ClCompile Include="examples\cpp17\execution_policies.cpp" />
+    <ClCompile Include="examples\cpp17\clamp_search.cpp" />
+    <ClCompile Include="examples\cpp17\traits_detection.cpp" />
+    <ClCompile Include="examples\cpp17\uncaught_exceptions.cpp" />
+    <ClCompile Include="examples\cpp17\chrono_rounding.cpp" />
+    <ClCompile Include="examples\cpp17\string_mutable_data.cpp" />
+    <ClCompile Include="examples\cpp17\migrate_auto_ptr.cpp" />
+    <ClCompile Include="examples\cpp17\migrate_random_shuffle.cpp" />
+    <ClCompile Include="examples\cpp17\migrate_function_adaptors.cpp" />
+    <ClCompile Include="examples\cpp20\concepts_overloads.cpp" />
+    <ClCompile Include="examples\cpp20\requires_expressions.cpp" />
+    <ClCompile Include="examples\cpp20\using_enum.cpp" />
+    <ClCompile Include="examples\cpp20\aggregate_parens.cpp" />
+    <ClCompile Include="examples\cpp20\range_iterators.cpp" />
+    <ClCompile Include="examples\cpp20\range_factories.cpp" />
+    <ClCompile Include="examples\cpp20\range_transform_split.cpp" />
+    <ClCompile Include="examples\cpp20\format_custom.cpp" />
+    <ClCompile Include="examples\cpp20\heterogeneous_hash.cpp" />
+    <ClCompile Include="examples\cpp20\atomic_publication.cpp" />
+    <ClCompile Include="examples\cpp20\smart_pointer_overwrite.cpp" />
+    <ClCompile Include="examples\cpp20\construct_at.cpp" />
+    <ClCompile Include="examples\cpp20\span_extent.cpp" />
+    <ClCompile Include="examples\cpp20\constexpr_algorithms.cpp" />
+    <ClCompile Include="examples\cpp20\ssize.cpp" />
+    <ClCompile Include="examples\cpp20\va_opt.cpp" />
+    <ClCompile Include="examples\cpp20\migrate_result_of.cpp" />
+    <ClCompile Include="examples\cpp20\migrate_relational.cpp" />
+    <ClCompile Include="examples\cpp20\migrate_volatile.cpp" />
+    <ClCompile Include="examples\cpp23\decay_copy.cpp" />
+    <ClCompile Include="examples\cpp23\using_init.cpp" />
+    <ClCompile Include="examples\cpp23\invoke_r.cpp" />
+    <ClCompile Include="examples\cpp23\string_view_ranges.cpp" />
+    <ClCompile Include="examples\cpp23\range_formatting.cpp" />
+    <ClCompile Include="examples\cpp23\bitset_constexpr.cpp" />
+    <ClCompile Include="examples\cpp23\allocate_at_least.cpp" />
+    <ClCompile Include="examples\cpp23\start_lifetime.cpp" />
+    <ClCompile Include="examples\cpp23\heterogeneous_erase.cpp" />
+    <ClCompile Include="examples\cpp23\string_overwrite.cpp" />
+    <ClCompile Include="examples\cpp23\constexpr_unique_ptr.cpp" />
+    <ClCompile Include="examples\cpp23\spanstream_write.cpp" />
+    <ClCompile Include="examples\cpp26\reflection.cpp" />
+    <ClCompile Include="examples\cpp26\contracts.cpp" />
+    <ClCompile Include="examples\cpp26\hive.cpp" />
+    <ClCompile Include="examples\cpp26\copyable_function.cpp" />
+    <ClCompile Include="examples\cpp26\constexpr_containers.cpp" />
+    <ClCompile Include="examples\cpp26\constexpr_exceptions.cpp" />
+    <ClCompile Include="examples\cpp26\text_encoding.cpp" />
+    <ClCompile Include="examples\cpp26\string_subview.cpp" />
+    <ClCompile Include="examples\cpp26\span_at.cpp" />
+    <ClCompile Include="examples\cpp26\owner_hash.cpp" />
+    <ClCompile Include="examples\cpp26\execution_senders.cpp" />
+    <ClCompile Include="examples\cpp26\hazard_pointer.cpp" />
+    <ClCompile Include="examples\cpp26\rcu.cpp" />
+    <ClCompile Include="examples\cpp26\linalg.cpp" />
+    <ClCompile Include="examples\cpp26\debugging.cpp" />
+    <ClCompile Include="examples\cpp26\structured_binding_packs.cpp" />
+    <ClCompile Include="examples\cpp26\placeholders.cpp" />
+    <ClCompile Include="examples\cpp29\expected_has_error.cpp" />
+    <ClCompile Include="examples\cpp29\shift_functions.cpp" />
+    <ClCompile Include="examples\cpp29\octal_literals.cpp" />
+    <ClCompile Include="examples\cpp29\base_designators.cpp" />
+    <ClCompile Include="examples\cpp29\view_at.cpp" />
+    <ClCompile Include="examples\cpp20\concepts.cpp" />
+    <ClCompile Include="examples\cpp20\comparison.cpp" />
+    <ClCompile Include="examples\cpp20\designated_init.cpp" />
+    <ClCompile Include="examples\cpp20\constant_evaluation.cpp" />
+    <ClCompile Include="examples\cpp20\lambdas.cpp" />
+    <ClCompile Include="examples\cpp20\range_for_init.cpp" />
+    <ClCompile Include="examples\cpp20\nttp.cpp" />
+    <ClCompile Include="examples\cpp20\attributes.cpp" />
+    <ClCompile Include="examples\cpp20\coroutines.cpp" />
+    <ClCompile Include="examples\cpp20\ranges_views.cpp" />
+    <ClCompile Include="examples\cpp20\span.cpp" />
+    <ClCompile Include="examples\cpp20\format.cpp" />
+    <ClCompile Include="examples\cpp20\calendar.cpp" />
+    <ClCompile Include="examples\cpp20\timezone.cpp" />
+    <ClCompile Include="examples\cpp20\bit_operations.cpp" />
+    <ClCompile Include="examples\cpp20\numeric.cpp" />
+    <ClCompile Include="examples\cpp20\containers.cpp" />
+    <ClCompile Include="examples\cpp20\source_location.cpp" />
+    <ClCompile Include="examples\cpp20\jthread.cpp" />
+    <ClCompile Include="examples\cpp20\synchronization.cpp" />
+    <ClCompile Include="examples\cpp20\atomic_wait.cpp" />
+    <ClCompile Include="examples\cpp20\osyncstream.cpp" />
+    <ClCompile Include="examples\cpp20\smart_pointers.cpp" />
+    <ClCompile Include="examples\cpp20\utility.cpp" />
+    <ClCompile Include="examples\cpp20\constexpr_string.cpp" />
+    <ClCompile Include="examples\cpp20\safe_comparisons.cpp" />
+    <ClCompile Include="examples\cpp20\char8.cpp" />
+    <ClCompile Include="examples\cpp20\type_traits.cpp" />
+    <ClCompile Include="examples\cpp23\if_consteval.cpp" />
+    <ClCompile Include="examples\cpp23\explicit_object.cpp" />
+    <ClCompile Include="examples\cpp23\multidimensional_subscript.cpp" />
+    <ClCompile Include="examples\cpp23\language_cleanup.cpp" />
+    <ClCompile Include="examples\cpp23\size_literals.cpp" />
+    <ClCompile Include="examples\cpp23\expected.cpp" />
+    <ClCompile Include="examples\cpp23\monadic_optional.cpp" />
+    <ClCompile Include="examples\cpp23\expected_monadic.cpp" />
+    <ClCompile Include="examples\cpp23\print.cpp" />
+    <ClCompile Include="examples\cpp23\ranges_to.cpp" />
+    <ClCompile Include="examples\cpp23\zip.cpp" />
+    <ClCompile Include="examples\cpp23\window_views.cpp" />
+    <ClCompile Include="examples\cpp23\range_adaptors.cpp" />
+    <ClCompile Include="examples\cpp23\range_algorithms.cpp" />
+    <ClCompile Include="examples\cpp23\fold.cpp" />
+    <ClCompile Include="examples\cpp23\mdspan.cpp" />
+    <ClCompile Include="examples\cpp23\flat_containers.cpp" />
+    <ClCompile Include="examples\cpp23\move_only_function.cpp" />
+    <ClCompile Include="examples\cpp23\generator.cpp" />
+    <ClCompile Include="examples\cpp23\stacktrace.cpp" />
+    <ClCompile Include="examples\cpp23\string_utilities.cpp" />
+    <ClCompile Include="examples\cpp23\enum_bytes.cpp" />
+    <ClCompile Include="examples\cpp23\spanstream.cpp" />
+    <ClCompile Include="examples\cpp23\container_ranges.cpp" />
+    <ClCompile Include="examples\cpp23\bind_back.cpp" />
+    <ClCompile Include="examples\cpp23\forward_like.cpp" />
+    <ClCompile Include="examples\cpp23\range_lifetime.cpp" />
+    <ClCompile Include="examples\cpp23\out_ptr.cpp" />
+    <ClCompile Include="examples\cpp23\static_call_operator.cpp" />
+    <ClCompile Include="examples\cpp23\constexpr_math.cpp" />
+    <ClCompile Include="examples\cpp26\static_assert_messages.cpp" />
+    <ClCompile Include="examples\cpp26\pack_indexing.cpp" />
+    <ClCompile Include="examples\cpp26\constexpr_void.cpp" />
+    <ClCompile Include="examples\cpp26\saturation.cpp" />
+    <ClCompile Include="examples\cpp26\inplace_vector.cpp" />
+    <ClCompile Include="examples\cpp26\function_ref.cpp" />
+    <ClCompile Include="examples\cpp26\optional_range.cpp" />
+    <ClCompile Include="examples\cpp26\concat_view.cpp" />
+    <ClCompile Include="examples\cpp26\algorithm_braces.cpp" />
+    <ClCompile Include="examples\cpp26\charconv_result.cpp" />
+    <ClCompile Include="examples\cpp26\constexpr_stable_sort.cpp" />
+    <ClCompile Include="examples\cpp26\constexpr_cmath.cpp" />
+    <ClCompile Include="examples\cpp26\submdspan.cpp" />
+    <ClCompile Include="examples\cpp26\virtual_base_trait.cpp" />
+    <ClCompile Include="examples\reference\oop\encapsulation.cpp" />
+    <ClCompile Include="examples\reference\oop\class_struct.cpp" />
+    <ClCompile Include="examples\reference\oop\initialization_order.cpp" />
+    <ClCompile Include="examples\reference\oop\delegating_constructor.cpp" />
+    <ClCompile Include="examples\reference\oop\explicit_conversion.cpp" />
+    <ClCompile Include="examples\reference\oop\special_members.cpp" />
+    <ClCompile Include="examples\reference\oop\rule_of_five.cpp" />
+    <ClCompile Include="examples\reference\oop\rule_of_zero_design.cpp" />
+    <ClCompile Include="examples\reference\oop\const_members.cpp" />
+    <ClCompile Include="examples\reference\oop\ref_qualified_members.cpp" />
+    <ClCompile Include="examples\reference\oop\static_members.cpp" />
+    <ClCompile Include="examples\reference\oop\friendship.cpp" />
+    <ClCompile Include="examples\reference\oop\public_inheritance.cpp" />
+    <ClCompile Include="examples\reference\oop\access_inheritance.cpp" />
+    <ClCompile Include="examples\reference\oop\overload_hiding.cpp" />
+    <ClCompile Include="examples\reference\oop\virtual_dispatch.cpp" />
+    <ClCompile Include="examples\reference\oop\virtual_destructor.cpp" />
+    <ClCompile Include="examples\reference\oop\object_slicing.cpp" />
+    <ClCompile Include="examples\reference\oop\abstract_interface.cpp" />
+    <ClCompile Include="examples\reference\oop\multiple_inheritance.cpp" />
+    <ClCompile Include="examples\reference\oop\virtual_inheritance.cpp" />
+    <ClCompile Include="examples\reference\oop\constructor_dispatch.cpp" />
+    <ClCompile Include="examples\reference\oop\rtti.cpp" />
+    <ClCompile Include="examples\reference\oop\covariant_return.cpp" />
+    <ClCompile Include="examples\reference\oop\virtual_clone.cpp" />
+    <ClCompile Include="examples\reference\oop\nvi.cpp" />
+    <ClCompile Include="examples\reference\oop\composition.cpp" />
+    <ClCompile Include="examples\reference\oop\crtp.cpp" />
+    <ClCompile Include="examples\reference\oop\type_erasure.cpp" />
+    <ClCompile Include="examples\reference\oop\variant_polymorphism.cpp" />
+    <ClCompile Include="examples\reference\oop\concept_polymorphism.cpp" />
+    <ClCompile Include="examples\reference\oop\explicit_object_design.cpp" />
+    <ClCompile Include="examples\reference\oop\operator_arithmetic.cpp" />
+    <ClCompile Include="examples\reference\oop\operator_subscript.cpp" />
+    <ClCompile Include="examples\reference\oop\operator_increment.cpp" />
+    <ClCompile Include="examples\reference\oop\operator_stream.cpp" />
+    <ClCompile Include="examples\reference\oop\comparison_evolution.cpp" />
+    <ClCompile Include="examples\reference\oop\pimpl.cpp" />
+    <ClCompile Include="examples\reference\oop\strategy.cpp" />
+    <ClCompile Include="examples\reference\language\scope_shadowing.cpp" />
+    <ClCompile Include="examples\reference\language\storage_duration.cpp" />
+    <ClCompile Include="examples\reference\language\integer_promotions.cpp" />
+    <ClCompile Include="examples\reference\language\short_circuit.cpp" />
+    <ClCompile Include="examples\reference\language\switch_fallthrough.cpp" />
+    <ClCompile Include="examples\reference\language\for_each_evolution.cpp" />
+    <ClCompile Include="examples\reference\language\array_decay.cpp" />
+    <ClCompile Include="examples\reference\language\function_overloads.cpp" />
+    <ClCompile Include="examples\reference\language\function_pointer.cpp" />
+    <ClCompile Include="examples\reference\language\value_categories.cpp" />
+    <ClCompile Include="examples\reference\language\decltype_parentheses.cpp" />
+    <ClCompile Include="examples\reference\language\lifetime_extension.cpp" />
+    <ClCompile Include="examples\reference\language\placement_new.cpp" />
+    <ClCompile Include="examples\reference\language\exception_guarantee.cpp" />
+    <ClCompile Include="examples\reference\language\exception_matching.cpp" />
+    <ClCompile Include="examples\reference\language\adapters_c_api.cpp" />
+    <ClCompile Include="examples\reference\language\lambda_closure.cpp" />
+    <ClCompile Include="examples\reference\language\lambda_mutable.cpp" />
+    <ClCompile Include="examples\reference\language\lambda_escape.cpp" />
+    <ClCompile Include="examples\reference\language\lambda_recursive_old.cpp" />
+    <ClCompile Include="examples\reference\language\lambda_recursive_new.cpp" />
+    <ClCompile Include="examples\reference\language\lambda_static.cpp" />
+    <ClCompile Include="examples\reference\language\lambda_iife.cpp" />
+    <ClCompile Include="examples\reference\language\binding_evolution.cpp" />
+    <ClCompile Include="examples\reference\language\binding_arrays_members.cpp" />
+    <ClCompile Include="examples\reference\language\binding_map.cpp" />
+    <ClCompile Include="examples\reference\language\binding_lambda.cpp" />
+    <ClCompile Include="examples\reference\language\binding_tuple_protocol.cpp" />
+    <ClCompile Include="examples\reference\templates\function_deduction.cpp" />
+    <ClCompile Include="examples\reference\templates\class_specialization.cpp" />
+    <ClCompile Include="examples\reference\templates\partial_specialization.cpp" />
+    <ClCompile Include="examples\reference\templates\nontype_parameters.cpp" />
+    <ClCompile Include="examples\reference\templates\template_template.cpp" />
+    <ClCompile Include="examples\reference\templates\dependent_names.cpp" />
+    <ClCompile Include="examples\reference\templates\adl.cpp" />
+    <ClCompile Include="examples\reference\templates\tag_dispatch.cpp" />
+    <ClCompile Include="examples\reference\templates\sfinae_evolution.cpp" />
+    <ClCompile Include="examples\reference\templates\forwarding.cpp" />
+    <ClCompile Include="examples\reference\templates\variadic_evolution.cpp" />
+    <ClCompile Include="examples\reference\templates\constexpr_evolution.cpp" />
+    <ClCompile Include="examples\reference\templates\ctad_guides.cpp" />
+    <ClCompile Include="examples\reference\templates\constrained_overloads.cpp" />
+    <ClCompile Include="examples\reference\algorithms\predicates.cpp" />
+    <ClCompile Include="examples\reference\algorithms\find_count.cpp" />
+    <ClCompile Include="examples\reference\algorithms\search_subsequence.cpp" />
+    <ClCompile Include="examples\reference\algorithms\equal_mismatch.cpp" />
+    <ClCompile Include="examples\reference\algorithms\copy_move.cpp" />
+    <ClCompile Include="examples\reference\algorithms\transform.cpp" />
+    <ClCompile Include="examples\reference\algorithms\fill_generate.cpp" />
+    <ClCompile Include="examples\reference\algorithms\erase_remove.cpp" />
+    <ClCompile Include="examples\reference\algorithms\erase_if.cpp" />
+    <ClCompile Include="examples\reference\algorithms\replace.cpp" />
+    <ClCompile Include="examples\reference\algorithms\unique.cpp" />
+    <ClCompile Include="examples\reference\algorithms\reorder.cpp" />
+    <ClCompile Include="examples\reference\algorithms\partition.cpp" />
+    <ClCompile Include="examples\reference\algorithms\sort.cpp" />
+    <ClCompile Include="examples\reference\algorithms\partial_sort.cpp" />
+    <ClCompile Include="examples\reference\algorithms\binary_search.cpp" />
+    <ClCompile Include="examples\reference\algorithms\merge_sets.cpp" />
+    <ClCompile Include="examples\reference\algorithms\heap.cpp" />
+    <ClCompile Include="examples\reference\algorithms\minmax.cpp" />
+    <ClCompile Include="examples\reference\algorithms\permutations.cpp" />
+    <ClCompile Include="examples\reference\algorithms\numeric.cpp" />
+    <ClCompile Include="examples\reference\algorithms\reduce_scan.cpp" />
+    <ClCompile Include="examples\reference\algorithms\ranges_projection.cpp" />
+    <ClCompile Include="examples\reference\library\vector_capacity.cpp" />
+    <ClCompile Include="examples\reference\library\vector_invalidation.cpp" />
+    <ClCompile Include="examples\reference\library\list_splice.cpp" />
+    <ClCompile Include="examples\reference\library\deque.cpp" />
+    <ClCompile Include="examples\reference\library\container_adaptors.cpp" />
+    <ClCompile Include="examples\reference\library\map_access.cpp" />
+    <ClCompile Include="examples\reference\library\map_node_handles.cpp" />
+    <ClCompile Include="examples\reference\library\unordered_custom.cpp" />
+    <ClCompile Include="examples\reference\iterators\iterator_categories.cpp" />
+    <ClCompile Include="examples\reference\iterators\output_iterators.cpp" />
+    <ClCompile Include="examples\reference\iterators\reverse_iterator.cpp" />
+    <ClCompile Include="examples\reference\iterators\custom_iterator.cpp" />
+    <ClCompile Include="examples\reference\iterators\sentinels.cpp" />
+    <ClCompile Include="examples\reference\library\range_laziness.cpp" />
+    <ClCompile Include="examples\reference\library\string_operations.cpp" />
+    <ClCompile Include="examples\reference\library\string_view_lifetime.cpp" />
+    <ClCompile Include="examples\reference\ownership\weak_cycles.cpp" />
+    <ClCompile Include="examples\reference\ownership\shared_aliasing.cpp" />
+    <ClCompile Include="examples\reference\ownership\enable_shared_from_this.cpp" />
+    <ClCompile Include="examples\reference\ownership\scope_guard.cpp" />
+    <ClCompile Include="examples\reference\ownership\move_if_noexcept.cpp" />
+    <ClCompile Include="examples\reference\ownership\allocator_traits.cpp" />
+    <ClCompile Include="examples\reference\errors\error_models.cpp" />
+    <ClCompile Include="examples\reference\errors\expected_evolution.cpp" />
+    <ClCompile Include="examples\reference\concurrency\thread_join.cpp" />
+    <ClCompile Include="examples\reference\concurrency\mutex_raii.cpp" />
+    <ClCompile Include="examples\reference\concurrency\deadlock_avoidance.cpp" />
+    <ClCompile Include="examples\reference\concurrency\promise_future.cpp" />
+    <ClCompile Include="examples\reference\concurrency\atomic_cas.cpp" />
+    <ClCompile Include="examples\reference\coroutines\coroutine_resume.cpp" />
+    <ClCompile Include="examples\reference\coroutines\coroutine_awaiter.cpp" />
+    <ClCompile Include="examples\reference\oop\virtual_default_arguments.cpp" />
+    <ClCompile Include="examples\reference\oop\pure_virtual_destructor.cpp" />
+    <ClCompile Include="examples\reference\oop\polymorphic_collection.cpp" />
+    <ClCompile Include="examples\reference\oop\visitor_overload.cpp" />
+    <ClCompile Include="examples\reference\oop\constexpr_virtual.cpp" />
+    <ClCompile Include="examples\reference\oop\conditional_explicit.cpp" />
+    <ClCompile Include="examples\reference\oop\indirect_value.cpp" />
+    <ClCompile Include="examples\reference\oop\polymorphic_value.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="src\lab.hpp" />
+    <None Include="README.md" />
+    <None Include="docs\FeatureIndex.md" />
+    <None Include="docs\CoverageAndRoadmap.md" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+  <ItemGroup>
+    <None Include="docs\MigrationGuide.md" />
+    <None Include="docs\DraftStandards.md" />
+    <None Include="docs\StudyPath.md" />
+    <None Include="docs\CoverageMatrix.md" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="docs\OriginalCoverageAndRoadmap.md" />
+    <None Include="docs\Validation.txt" />
+    <None Include="legacy\README.md" />
+    <None Include="legacy\aligned_storage_cpp23.cpp.txt" />
+    <None Include="legacy\auto_ptr_cpp14.cpp.txt" />
+    <None Include="legacy\binders_cpp14.cpp.txt" />
+    <None Include="legacy\codecvt_cpp23.cpp.txt" />
+    <None Include="legacy\dynamic_exception_cpp14.cpp.txt" />
+    <None Include="legacy\iterator_base_cpp17.cpp.txt" />
+    <None Include="legacy\random_shuffle_cpp14.cpp.txt" />
+    <None Include="legacy\result_of_cpp17.cpp.txt" />
+    <None Include="legacy\uncaught_exception_cpp17.cpp.txt" />
+    <None Include="diagnostics\README.md" />
+    <None Include="diagnostics\char8_cpp20.cpp.txt" />
+    <None Include="diagnostics\concepts_cpp20.cpp.txt" />
+    <None Include="diagnostics\consteval_cpp20.cpp.txt" />
+    <None Include="diagnostics\constexpr_cpp11.cpp.txt" />
+    <None Include="diagnostics\dangling_cpp20.cpp.txt" />
+    <None Include="diagnostics\narrowing_cpp11.cpp.txt" />
+    <None Include="diagnostics\override_cpp11.cpp.txt" />
+    <None Include="diagnostics\unique_ptr_copy_cpp11.cpp.txt" />
+  </ItemGroup>
+</Project>
