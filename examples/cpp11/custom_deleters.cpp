@@ -4,7 +4,7 @@
 // Before / evolution: C APIs expose handles requiring specialized cleanup, not delete.
 // Rationale / advantages: A custom deleter binds the correct cleanup operation to RAII; a
 // unique_ptr deleter is part of its type.
-// Debugger exercise: Set a breakpoint in close. The example uses a deterministic mock resource
+// Debugger exercise: Set a breakpoint in Closer::operator(). The example uses a deterministic mock resource
 // rather than requiring filesystem access.
 #if LAB_LANG >= 201103L
 #include <memory>

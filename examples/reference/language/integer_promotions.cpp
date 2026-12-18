@@ -15,7 +15,10 @@
 void ref_language_integer_promotions() {
     unsigned char a = 1, b = 2;
     auto sum = a + b;
-    static_assert(std::is_same<decltype(sum), int>::value, "promotion");
+    using Promoted = typename std::conditional<
+        (std::numeric_limits<unsigned char>::digits <= std::numeric_limits<int>::digits),
+        int, unsigned int>::type;
+    static_assert(std::is_same<decltype(sum), Promoted>::value, "promotion");
     unsigned u = 0;
     --u;
     lab::check(sum == 3 && u == std::numeric_limits<unsigned>::max(), "unsigned wrap");

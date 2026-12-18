@@ -5,7 +5,7 @@
 // an empty argument pack.
 // Rationale / advantages: __VA_OPT__ conditionally emits tokens when arguments are present. Prefer
 // typed functions when token manipulation is not needed.
-// Debugger exercise: Inspect both generated strings. The macro is immediately undefined to avoid
+// Debugger exercise: Inspect both generated arrays. The macro is immediately undefined to avoid
 // contaminating other code.
 #if LAB_LANG >= 202002L
 #include <string>

@@ -12,7 +12,7 @@
 #include <cstddef>
 
 namespace {
-constexpr unsigned long long operator"" _km(unsigned long long n){return n*1000;}
+constexpr unsigned long long operator""_km(unsigned long long n){return n*1000;}
 }
 
 void cpp11_strings_literals() {

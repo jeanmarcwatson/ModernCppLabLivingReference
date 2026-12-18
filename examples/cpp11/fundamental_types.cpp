@@ -6,8 +6,8 @@
 // Rationale / advantages: Explicit widths and brace initialization make representation and
 // narrowing decisions visible. Arithmetic promotions still apply; unsigned wraparound is defined
 // but signed overflow is not.
-// Debugger exercise: Inspect the promoted type, bit mask and numeric limits. Try uncommenting int
-// bad{2.5}; to see a narrowing diagnostic.
+// Debugger exercise: Inspect the promoted type, bit mask and numeric limits. Try int bad{2.5}; in a
+// separate scratch source to see a narrowing diagnostic.
 #if LAB_LANG >= 201103L
 #include <cstdint>
 #include <limits>

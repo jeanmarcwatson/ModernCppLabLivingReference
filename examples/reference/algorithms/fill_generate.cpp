@@ -15,10 +15,14 @@
 void ref_algorithms_fill_generate() {
     std::vector<int> v(4);
     std::fill(v.begin(), v.end(), 7);
+    lab::check(v == std::vector<int>({7, 7, 7, 7}), "fill");
     std::fill_n(v.begin(), 2, 3);
+    lab::check(v == std::vector<int>({3, 3, 7, 7}), "fill_n");
     int n = 0;
     std::generate(v.begin(), v.end(), [&]() { return ++n; });
+    lab::check(n == 4 && v == std::vector<int>({1, 2, 3, 4}), "generate");
     std::generate_n(v.begin(), 2, []() { return 9; });
+    lab::check(v == std::vector<int>({9, 9, 3, 4}), "generate_n");
     std::iota(v.begin(), v.end(), 5);
     lab::check(v == std::vector<int>({5, 6, 7, 8}), "generation");
 }

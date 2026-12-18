@@ -15,8 +15,9 @@
 void ref_language_placement_new() {
     alignas(std::string) unsigned char storage[sizeof(std::string)];
     auto* p = ::new (static_cast<void*>(storage)) std::string("hi");
-    lab::check(*p == "hi", "constructed");
+    const bool constructed = (*p == "hi");
     p->~basic_string();
+    lab::check(constructed, "constructed");
 }
 #else
 void ref_language_placement_new() {

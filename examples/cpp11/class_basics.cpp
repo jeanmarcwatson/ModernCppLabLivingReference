@@ -10,13 +10,14 @@
 #include <type_traits>
 
 namespace {
-class Widget { int value=5; public: Widget()=default; explicit Widget(int v):value(v){} Widget(const Widget&)=delete; int get() const {return value;} };
+class Widget { int value=5; public: Widget()=default; explicit Widget(int v):value(v){} Widget(const Widget&)=delete; Widget& operator=(const Widget&)=delete; int get() const {return value;} };
 }
 
 void cpp11_class_basics() {
     Widget a;
     Widget b(9);
-    static_assert(!std::is_copy_constructible<Widget>::value,"noncopyable");
+    static_assert(!std::is_copy_constructible<Widget>::value,"no copy construction");
+    static_assert(!std::is_copy_assignable<Widget>::value,"no copy assignment");
     lab::check(a.get()==5 && b.get()==9,"class initialization");
 }
 #else

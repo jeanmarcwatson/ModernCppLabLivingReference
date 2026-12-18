@@ -17,8 +17,14 @@
 namespace ref_oop_explicit_object_design_detail {
     struct Box {
         int n = 1;
-        template <class Self> decltype(auto) get(this Self& self) { return (self.n); }
+        template <class Self>
+        decltype(auto) get(this Self&& self) requires std::is_lvalue_reference_v<Self&&> {
+            return (self.n);
+        }
     };
+    template <class T> concept HasGet = requires(T&& x) { static_cast<T&&>(x).get(); };
+    static_assert(HasGet<Box&> && HasGet<const Box&>);
+    static_assert(!HasGet<Box> && !HasGet<const Box>);
 } // namespace ref_oop_explicit_object_design_detail
 
 void ref_oop_explicit_object_design() {

@@ -14,9 +14,10 @@
 void cpp17_charconv() {
     std::array<char,16> buf{};
     auto out=std::to_chars(buf.data(),buf.data()+buf.size(),42);
+    lab::check(out.ec==std::errc{},"conversion to chars");
     int n=0;
     auto in=std::from_chars(buf.data(),out.ptr,n);
-    lab::check(out.ec==std::errc{} && in.ec==std::errc{} && in.ptr==out.ptr && n==42,"charconv");
+    lab::check(in.ec==std::errc{} && in.ptr==out.ptr && n==42,"charconv");
 }
 #else
 void cpp17_charconv() { lab::skip("Requires LAB_LANG >= 201703L"); }

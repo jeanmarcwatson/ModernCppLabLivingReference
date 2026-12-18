@@ -11,13 +11,16 @@
 #include <string>
 #include <sstream>
 #include <iomanip>
+#include <locale>
 
 void cpp11_string_streams() {
     std::size_t consumed=0;
     int n=std::stoi("42ms",&consumed);
     std::ostringstream out;
+    out.imbue(std::locale::classic());
     out<<std::fixed<<std::setprecision(2)<<3.5;
     std::istringstream in("7 8");
+    in.imbue(std::locale::classic());
     int a=0,b=0;
     in>>a>>b;
     lab::check(n==42 && consumed==2 && out.str()=="3.50" && a+b==15,"strings and streams");

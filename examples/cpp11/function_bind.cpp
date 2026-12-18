@@ -5,8 +5,8 @@
 // wrappers or libraries.
 // Rationale / advantages: std::function stores copyable callables behind a uniform signature; bind
 // adapts arguments, but lambdas are often clearer. std::ref explicitly borrows a reference.
-// Debugger exercise: Inspect the original total after the wrapped call; compare the type of the
-// lambda and std::function.
+// Debugger exercise: Inspect the original total after the wrapped call; compare the bind-produced
+// callable with the std::function wrapper. The borrowed total must outlive the wrapper.
 #if LAB_LANG >= 201103L
 #include <functional>
 

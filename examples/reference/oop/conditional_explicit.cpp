@@ -5,7 +5,7 @@
 // Rationale: explicit(bool) expresses the conversion policy in one declaration.
 // Pitfall: Implicit conversions should be unsurprising and lossless; do not make explicit(false)
 // the default. Debugger: Compare implicit construction of int wrapper with direct construction of
-// string wrapper. Minimum lab mode: C++20.
+// ExplicitInt wrapper. Minimum lab mode: C++20.
 
 #if LAB_LANG >= 202002L && defined(__cpp_conditional_explicit) &&                                  \
     __cpp_conditional_explicit >= 201806L
@@ -15,8 +15,8 @@
 namespace ref_oop_conditional_explicit_detail {
     template <class T> struct Wrapper {
         T value;
-        template <class U>
-        explicit(!std::is_convertible_v<U, T>) Wrapper(U&& u) : value(std::forward<U>(u)) {}
+        template <class U, std::enable_if_t<std::is_constructible_v<T, U&&>, int> = 0>
+        explicit(!std::is_convertible_v<U&&, T>) Wrapper(U&& u) : value(std::forward<U>(u)) {}
     };
     struct ExplicitInt {
         int n;
@@ -28,6 +28,7 @@ void ref_oop_conditional_explicit() {
     Wrapper<int> a = 7;
     Wrapper<ExplicitInt> b(8);
     static_assert(!std::is_convertible_v<int, Wrapper<ExplicitInt>>);
+    static_assert(!std::is_constructible_v<Wrapper<int>, const char*>);
     lab::check(a.value == 7 && b.value.n == 8, "conditional explicit");
 }
 #else

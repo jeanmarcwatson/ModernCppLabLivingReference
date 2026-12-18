@@ -10,6 +10,7 @@
 // Minimum lab mode: C++11 (not necessarily when the feature originated).
 
 #if LAB_LANG >= 201103L
+#include <limits>
 
 namespace ref_oop_nvi_detail {
     class Service {
@@ -24,7 +25,11 @@ namespace ref_oop_nvi_detail {
         }
     };
     class Implementation : public Service {
-        int impl(int n) override { return n * 2; }
+        int impl(int n) override {
+            if (n > std::numeric_limits<int>::max() / 2)
+                throw std::overflow_error("doubling overflow");
+            return n * 2;
+        }
     };
 } // namespace ref_oop_nvi_detail
 
@@ -37,6 +42,10 @@ void ref_oop_nvi() {
         lab::check(false, "expected rejection");
     } catch (const std::invalid_argument&) {
     }
+    bool overflow = false;
+    try { (void)x.run(std::numeric_limits<int>::max()); }
+    catch (const std::overflow_error&) { overflow = true; }
+    lab::check(overflow, "overflow rejected");
 }
 #else
 void ref_oop_nvi() {

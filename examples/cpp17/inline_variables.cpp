@@ -3,10 +3,10 @@
 // Intent: Inline variables, static constexpr members and nested namespaces
 // Before / evolution: Header-defined global variables previously needed a separate definition or a
 // workaround to avoid ODR violations.
-// Rationale / advantages: Inline variables can be defined identically in multiple translation
-// units and represent one entity. Nested namespaces reduce syntax noise.
-// Debugger exercise: Inspect the value and address; read the helper. A multi-TU program may place
-// the inline definition in a header.
+// Rationale / advantages: Inline variables with external linkage can have identical definitions in multiple
+// translation units and represent one entity. Nested namespaces reduce syntax noise.
+// Debugger exercise: Inspect the value. The anonymous namespace gives internal linkage; this
+// single-TU lab does not demonstrate shared identity across translation units.
 #if LAB_LANG >= 201703L
 
 
