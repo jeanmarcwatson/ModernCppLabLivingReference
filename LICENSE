@@ -1,0 +1,43 @@
+ModernCppLab — Companion Code Educational-Use Terms
+Version 1.0 — Jean-Marc Watson
+
+Scope
+These terms apply to the ModernCppLab companion source code and associated
+project documentation to the extent that Jean-Marc Watson (the licensor)
+owns or controls rights that can be licensed. They do not apply to third-party
+material governed by separate terms, the separately published e-book, its cover,
+or materials not included in the companion project.
+
+Educational permission
+Subject to applicable law and these terms, you may inspect, download, compile,
+execute and privately modify the companion code for personal educational study,
+evaluation, debugging, and internal professional training, including learning in
+the course of paid employment. You may retain private copies and private
+modifications for these purposes. No payment is required for these permitted
+uses.
+
+Restricted reuse
+Except as expressly permitted by these terms, the applicable terms of the hosting
+service, applicable third-party licences or law, no permission is granted to
+redistribute or sublicense protected portions of the companion code or its
+derivatives, incorporate protected implementation into a commercial or distributed
+product, or republish protected examples as a competing course, reference or
+collection. Contact the licensor for written permission for uses beyond the
+educational grant. Retain existing third-party notices when applicable.
+
+These restrictions apply only to rights the licensor actually owns or controls.
+They do not restrict independent implementations, unprotected ideas, algorithms,
+facts, C++ language syntax, public-domain material, or statutory rights and
+exceptions. They do not create copyright in material that is not protected.
+If the repository is made public on GitHub, its applicable terms continue to
+permit use through that service, including public viewing and forking; these terms
+do not override those rights. Third-party terms are listed separately where known.
+
+Disclaimer
+The examples are illustrative educational software, not production-ready
+implementations. To the extent permitted by applicable law, they are provided
+as is, without warranties of accuracy, compatibility, security, fitness for a
+particular purpose or non-infringement. Nothing here excludes rights or remedies
+that cannot lawfully be excluded.
+
+These are source-available educational-use terms, not an open-source licence.
